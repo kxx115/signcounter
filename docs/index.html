@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignCounter — DEMO (mock)</title><style>body{font-family:system-ui;margin:0;background:#0b1220;color:#f2f6ff}main{max-width:760px;margin:auto;padding:24px}h1{font-size:40px}button,input{font-size:20px;padding:14px;border-radius:12px}input{width:100%;box-sizing:border-box}button{background:#ffd23f;border:0;font-weight:700;cursor:pointer}.card{background:#16233d;border-radius:16px;padding:20px;margin-top:18px}.big{font-size:28px;line-height:1.4}.muted{color:#a9b8d6}.warn{background:#5a3b00;padding:12px;border-radius:12px}</style></head><body><main>
+<h1>SignCounter</h1><p class="big">Sign to the counter. No speaking, no hearing your name called.</p>
+<p class="warn"><b>Static DEMO / mock only.</b> This GitHub Pages page has no API key and performs no real ASL recognition. Real mode: run <code>python3 app.py</code> with <code>SIGN_SPEAK_API_KEY</code> set — it calls Sign-Speak IRIS 5 (<code>iris.5.glance</code>) and labels results <code>sign-speak:iris.5.glance</code>. Demo results are labelled <code>MOCK-no-api-key</code>.</p>
+<input id="txt" aria-label="Transcript" value="Hello, I want to pick up my package. It arrived yesterday.">
+<p><button onclick="demo()">Get large-text ticket (mock)</button></p>
+<div id="out" class="card" aria-live="polite">Your ticket will appear here in large text.</div>
+<script>
+const I=[["pickup",["pick up","pickup","collect","my package","parcel"]],["return",["return","send back","refund","damaged"]],["address_change",["address","moved"]],["lost",["lost","missing","never arrived","where is"]],["hours",["open","close","hours","when"]],["help",["help","problem","manager"]]];
+const A={pickup:["Show pickup code screen; staff fetch parcel, no voice call needed.","P2"],return:["Print return label; show drop-box location on screen.","P2"],address_change:["Open address-edit form (large text); confirm by tapping.","P1"],lost:["Open lost-parcel case; give visual case number + text updates.","P1"],hours:["Display opening hours in large text + signing avatar reply.","P3"],help:["Alert staff with visual flag; offer text chat.","P1"],general:["Show transcript to staff; offer text chat + avatar reply.","P3"]};
+function demo(){let t=txt.value,best="general",s=0;for(let[n,ks]of I){let c=ks.filter(k=>t.toLowerCase().includes(k)).length;if(c>s){s=c;best=n}}let[a,p]=A[best];let id="SC-"+Math.random().toString(16).slice(2,8).toUpperCase();
+out.innerHTML=`<div class="big">Ticket ${id} · ${best} · ${p}</div><p class="big">“${t}”</p><p>${a}</p><p class="muted">Source: MOCK-no-api-key · mode: mock (static demo, not a real translation)</p>`}
+</script></main></body></html>
