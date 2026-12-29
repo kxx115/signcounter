@@ -1,0 +1,47 @@
+test_intents (test_app.T.test_intents) ... ok
+test_poll_completed (test_app.T.test_poll_completed) ... ok
+test_real_client_request_shape (test_app.T.test_real_client_request_shape) ... ok
+test_ticket_and_srt (test_app.T.test_ticket_and_srt) ... ok
+test_typed_path (test_app.T.test_typed_path) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+{
+ "ticket_id": "SC-5A7558",
+ "intent": "pickup",
+ "priority": "P2",
+ "transcript": "Hello, I want to pick up my package. It arrived yesterday.",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.4,
+   "text": "Hello, I want to pick up my package."
+  },
+  {
+   "start": 2.4,
+   "end": 4.1,
+   "text": "It arrived yesterday."
+  }
+ ],
+ "staff_action": "Show pickup code screen; staff fetch parcel, no voice call needed.",
+ "source": "MOCK-no-api-key",
+ "reply_text": "Got it. Show pickup code screen; staff fetch parcel, no voice call needed. Your ticket is shown on screen.",
+ "created_at": 1798540192,
+ "srt": "1\n00:00:00,000 --> 00:00:02,400\nHello, I want to pick up my package.\n\n2\n00:00:02,400 --> 00:00:04,100\nIt arrived yesterday.\n",
+ "mode": "mock"
+}
+{
+ "ticket_id": "SC-3D4C64",
+ "intent": "lost",
+ "priority": "P1",
+ "transcript": "I lost my parcel, it never arrived",
+ "segments": [],
+ "staff_action": "Open lost-parcel case; give visual case number + text updates.",
+ "source": "typed",
+ "reply_text": "Got it. Open lost-parcel case; give visual case number + text updates. Your ticket is shown on screen.",
+ "created_at": 1798540192,
+ "srt": "",
+ "mode": "mock"
+}
